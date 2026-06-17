@@ -116,9 +116,9 @@ function render() {
     return `<tr>
       <td class="td-name">${esc(r.name || '')}</td>
       <td class="td-sm">${esc(r.platform || '')}</td>
-      <td class="td-url">${r.ig_url ? `<a href="${esc(r.ig_url)}" target="_blank" class="link-url">IG</a>` : '—'}</td>
+      <td class="td-url">${r.ig_handle ? `<a href="https://www.instagram.com/${esc(r.ig_handle.replace(/^@/,''))}/" target="_blank" class="link-url">IG</a>` : '—'}</td>
       <td class="td-num">${fmtN(r.ig_impressions)}</td>
-      <td class="td-url">${r.tt_url ? `<a href="${esc(r.tt_url)}" target="_blank" class="link-url">TT</a>` : '—'}</td>
+      <td class="td-url">${r.tt_handle ? `<a href="https://www.tiktok.com/@${esc(r.tt_handle.replace(/^@/,''))}" target="_blank" class="link-url">TT</a>` : '—'}</td>
       <td class="td-num">${fmtN(r.tt_impressions)}</td>
 
       <td class="td-num">${r.ig_feed_qty  || '—'}</td>
@@ -223,9 +223,9 @@ function buildPayload() {
   return {
     name:             document.getElementById('f-name').value.trim(),
     platform:         document.getElementById('f-platform').value,
-    ig_url:           document.getElementById('f-ig-url').value.trim() || null,
+    ig_handle:        document.getElementById('f-ig-handle').value.trim().replace(/^@/, '') || null,
     ig_impressions:   toNum('f-ig-imp'),
-    tt_url:           document.getElementById('f-tt-url').value.trim() || null,
+    tt_handle:        document.getElementById('f-tt-handle').value.trim().replace(/^@/, '') || null,
     tt_impressions:   toNum('f-tt-imp'),
     ig_feed_qty:      toNum('f-ig-feed-qty'),
     ig_reel_qty:      toNum('f-ig-reel-qty'),
@@ -285,6 +285,12 @@ function openModal() {
   document.getElementById('modal-title').textContent   = 'Add Creator';
   document.getElementById('btn-submit').textContent    = 'Add Creator';
   document.getElementById('entry-form').reset();
+  setVal('f-ig-feed-cpm',  29);
+  setVal('f-ig-reel-cpm',  29.50);
+  setVal('f-ig-story-cpm', 10.50);
+  setVal('f-tt-cpm',       20);
+  setVal('f-org-pct',      10);
+  setVal('f-paid-pct',     30);
   document.getElementById('modal-overlay').classList.remove('hidden');
 }
 
@@ -295,9 +301,9 @@ function openEditModal(entry) {
   document.getElementById('entry-form').reset();
   setVal('f-name',          entry.name);
   setVal('f-platform',      entry.platform);
-  setVal('f-ig-url',        entry.ig_url);
+  setVal('f-ig-handle',     entry.ig_handle);
   setVal('f-ig-imp',        entry.ig_impressions);
-  setVal('f-tt-url',        entry.tt_url);
+  setVal('f-tt-handle',     entry.tt_handle);
   setVal('f-tt-imp',        entry.tt_impressions);
   setVal('f-ig-feed-qty',   entry.ig_feed_qty);
   setVal('f-ig-reel-qty',   entry.ig_reel_qty);
