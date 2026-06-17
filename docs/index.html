@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stardust — Rate Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="logo">Agency 8</span>
+        <span class="logo-sub">Stardust Rate Calculator</span>
+      </div>
+      <button class="btn-add" id="btn-add-creator">+ Add Creator</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Fill-column bar -->
+    <div class="fill-bar">
+      <span class="fill-bar-label">Auto-fill column:</span>
+      <button class="fill-btn" data-col="ig_feed_cpm">IG Feed CPM</button>
+      <button class="fill-btn" data-col="ig_reel_cpm">IG Reel CPM</button>
+      <button class="fill-btn" data-col="ig_story_cpm">IG Story CPM</button>
+      <button class="fill-btn" data-col="tt_cpm">TikTok CPM</button>
+      <button class="fill-btn" data-col="org_pct">Organic %</button>
+      <button class="fill-btn" data-col="paid_pct">Paid %</button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-outer">
+      <table class="tbl" id="main-table">
+        <thead>
+          <tr class="thead-section">
+            <th colspan="6" class="sec-creator">Creator Info</th>
+            <th colspan="4" class="sec-deliv">Deliverables</th>
+            <th colspan="4" class="sec-cpm">CPM Rates</th>
+            <th colspan="6" class="sec-cost">Calculated Costs</th>
+            <th colspan="4" class="sec-usage">Usage Rights</th>
+            <th colspan="1" class="sec-total">Total</th>
+            <th colspan="5" class="sec-neg">Negotiations</th>
+            <th colspan="5" class="sec-real">Realized CPM</th>
+            <th colspan="1" class="sec-act"></th>
+          </tr>
+          <tr class="thead-cols">
+            <th>Name</th>
+            <th>Platform</th>
+            <th>IG URL</th>
+            <th>IG Impressions</th>
+            <th>TT URL</th>
+            <th>TT Impressions</th>
+
+            <th>IG Feed</th>
+            <th>IG Reel</th>
+            <th>IG Story</th>
+            <th>TikTok</th>
+
+            <th>IG Feed CPM</th>
+            <th>IG Reel CPM</th>
+            <th>IG Story CPM</th>
+            <th>TT CPM</th>
+
+            <th>IG Feed Cost</th>
+            <th>IG Reel Cost</th>
+            <th>IG Story Cost</th>
+            <th>TT Cost</th>
+            <th>CPM Est.</th>
+            <th class="col-total">Total Impressions</th>
+
+            <th>Organic %</th>
+            <th>Organic $</th>
+            <th>Paid %</th>
+            <th>Paid $</th>
+
+            <th class="col-total">Total Est. Cost</th>
+
+            <th>First Offer</th>
+            <th>Low End (Fohr)</th>
+            <th>Influencer Offer</th>
+            <th>A8 Counter</th>
+            <th>Accepted Offer</th>
+
+            <th>Scalar</th>
+            <th>IG Feed</th>
+            <th>IG Reel</th>
+            <th>IG Story</th>
+            <th>TikTok</th>
+
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="entries-tbody">
+          <tr><td colspan="37" class="empty-cell">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div class="overlay hidden" id="modal-overlay">
+    <div class="modal modal-wide">
+      <div class="modal-hdr">
+        <h3 id="modal-title">Add Creator</h3>
+        <button class="modal-x" id="modal-close">✕</button>
+      </div>
+      <form id="entry-form">
+
+        <div class="form-section-label">Creator Info</div>
+        <div class="form-grid-3">
+          <div class="fld">
+            <label>Name</label>
+            <input type="text" id="f-name" placeholder="Creator name" required>
+          </div>
+          <div class="fld">
+            <label>Platform</label>
+            <select id="f-platform" required>
+              <option value="">— select —</option>
+              <option value="Instagram">Instagram</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Instagram & TikTok">Instagram & TikTok</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label>IG URL</label>
+            <input type="text" id="f-ig-url" placeholder="https://instagram.com/…">
+          </div>
+          <div class="fld">
+            <label>IG Avg Impressions</label>
+            <input type="number" id="f-ig-imp" min="0" placeholder="0">
+          </div>
+          <div class="fld">
+            <label>TikTok URL</label>
+            <input type="text" id="f-tt-url" placeholder="https://tiktok.com/…">
+          </div>
+          <div class="fld">
+            <label>TT Avg Impressions</label>
+            <input type="number" id="f-tt-imp" min="0" placeholder="0">
+          </div>
+        </div>
+
+        <div class="form-section-label">Deliverables</div>
+        <div class="form-grid-4">
+          <div class="fld">
+            <label>IG Feed Posts</label>
+            <input type="number" id="f-ig-feed-qty" min="0" placeholder="0">
+          </div>
+          <div class="fld">
+            <label>IG Reels</label>
+            <input type="number" id="f-ig-reel-qty" min="0" placeholder="0">
+          </div>
+          <div class="fld">
+            <label>IG Stories</label>
+            <input type="number" id="f-ig-story-qty" min="0" placeholder="0">
+          </div>
+          <div class="fld">
+            <label>TikTok Videos</label>
+            <input type="number" id="f-tt-qty" min="0" placeholder="0">
+          </div>
+        </div>
+
+        <div class="form-section-label">CPM Rates</div>
+        <div class="form-grid-4">
+          <div class="fld">
+            <label>IG Feed CPM ($)</label>
+            <input type="number" id="f-ig-feed-cpm" min="0" step="0.01" placeholder="—">
+          </div>
+          <div class="fld">
+            <label>IG Reel CPM ($)</label>
+            <input type="number" id="f-ig-reel-cpm" min="0" step="0.01" placeholder="—">
+          </div>
+          <div class="fld">
+            <label>IG Story CPM ($)</label>
+            <input type="number" id="f-ig-story-cpm" min="0" step="0.01" placeholder="—">
+          </div>
+          <div class="fld">
+            <label>TikTok CPM ($)</label>
+            <input type="number" id="f-tt-cpm" min="0" step="0.01" placeholder="—">
+          </div>
+        </div>
+
+        <div class="form-section-label">Usage Rights</div>
+        <div class="form-grid-4">
+          <div class="fld">
+            <label>Organic Usage %</label>
+            <input type="number" id="f-org-pct" min="0" max="100" step="0.1" placeholder="—">
+          </div>
+          <div class="fld">
+            <label>Paid Usage %</label>
+            <input type="number" id="f-paid-pct" min="0" max="100" step="0.1" placeholder="—">
+          </div>
+        </div>
+
+        <div class="form-section-label">Negotiations</div>
+        <div class="form-grid-3">
+          <div class="fld">
+            <label>First Offer ($)</label>
+            <input type="number" id="f-first-offer" min="0" step="0.01" placeholder="—">
+          </div>
+          <div class="fld">
+            <label>Influencer Offer ($)</label>
+            <input type="number" id="f-inf-offer" min="0" step="0.01" placeholder="—">
+          </div>
+          <div class="fld">
+            <label>A8 Counter ($)</label>
+            <input type="number" id="f-a8-counter" min="0" step="0.01" placeholder="—">
+          </div>
+          <div class="fld">
+            <label>Accepted Offer ($)</label>
+            <input type="number" id="f-accepted" min="0" step="0.01" placeholder="—">
+          </div>
+          <div class="fld" style="grid-column: span 2">
+            <label>Notes</label>
+            <textarea id="f-notes" rows="2" placeholder="Rates, comments…"></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-sec" id="btn-cancel">Cancel</button>
+          <button type="submit" class="btn-pri" id="btn-submit">Add Creator</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fill-column modal -->
+  <div class="overlay hidden" id="fill-overlay">
+    <div class="modal modal-sm">
+      <div class="modal-hdr">
+        <h3 id="fill-title">Fill Column</h3>
+        <button class="modal-x" id="fill-close">✕</button>
+      </div>
+      <p class="fill-desc" id="fill-desc"></p>
+      <div class="fld">
+        <label id="fill-input-label">Value</label>
+        <input type="number" id="fill-value" min="0" step="0.01" placeholder="Enter value…">
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sec" id="fill-cancel">Cancel</button>
+        <button class="btn-pri" id="fill-confirm">Apply to all rows</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete confirm -->
+  <div class="overlay hidden" id="delete-overlay">
+    <div class="modal modal-sm">
+      <div class="modal-hdr"><h3>Delete this creator?</h3></div>
+      <p style="color:#8b949e;font-size:13px;margin-bottom:20px">This cannot be undone.</p>
+      <div class="modal-footer">
+        <button class="btn-sec" id="delete-cancel">Cancel</button>
+        <button class="btn-danger" id="delete-confirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
